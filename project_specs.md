@@ -73,6 +73,30 @@ only the text and the first icon change. Done = build passes and the section sho
 Open decisions (answered before build): projects/experience not on the resume, and blog posts whose numbers
 disagree with the resume.
 
+## This task: one-page portfolio in the freit design system (APPROVED, BUILT)
+
+**Scope:** edit only `dev_portfolio`. Nothing in the parent `freit` site is touched; freit is used only as the style reference.
+
+**Goal:** a clean, professional, single-page portfolio that shows what Aadhaar has done. It is not a freelancing or hiring page: no "open to internships" badge, no "hire me" CTAs.
+
+| Area | Change |
+|---|---|
+| Pages | One page at `/`. Removed: the Home/Work/Code/Blogs tab switcher (`SpaShell`), the four views, the blog posts and their images (`BlogsView`, `BlogDetailView`, `blog-content.ts`, `public/blog/`), the "How I work" block, the marquee, and the floating nav, orbs, noise and cursor glow |
+| Sections (in order) | Intro + key stats -> Experience -> Projects -> Coding dashboard (GitHub, Codeforces, LeetCode) -> Skills -> Education & achievements -> Contact links footer |
+| Design system | Port freit's tokens: paper/ink/night/signal colours, Bricolage Grotesque + Geist + Geist Mono, hairline grids, mono eyebrow labels with an index (`01 / Experience`), square-ish radii, CSS-only entrance and scroll reveals, reduced-motion respected. Light "paper" page with dark "night" sections for rhythm |
+| Tech | Upgrade the project from Tailwind 3 to Tailwind 4 (freit's version, so the `@theme` tokens copy over) and drop `framer-motion` (CSS animations instead). Same Next.js, same fonts via `next/font` |
+| Dashboard | Keep `/api/cf` and `/api/lc` and the live GitHub calls. Restyle to the freit palette (signal orange and steel blue as the two data colours; no neon green). Server-render with fallbacks so the section never looks empty |
+| Header | A slim sticky header with the name and anchor links to the sections (skip link, keyboard accessible, collapses to a simple menu on mobile) |
+| Resume CTA | A "Resume" button in the header and hero opens `public/resume.pdf` in a native `<dialog>` modal (Esc, backdrop click and close button; PDF loads only when opened; "Open in new tab" fallback) |
+| Content | All text stays in `lib/data.ts` and must still match the resume. Availability wording is removed from the page and metadata |
+| Responsive | Mobile-first. Checked at 375, 768 and 1280 px with no horizontal scroll. Touch targets at least 44 px |
+
+**Done =**
+- [ ] `npm run build` passes with zero errors
+- [ ] `npm run dev` loads `/` with no console errors
+- [ ] Looked at in a browser at mobile, tablet and desktop widths
+- [ ] Nothing outside `dev_portfolio` changed
+
 ## Third-party services
 
 - Vercel (hosting), LeetCode + Codeforces public APIs (via `/app/api/lc`, `/app/api/cf`)

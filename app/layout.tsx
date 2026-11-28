@@ -1,60 +1,27 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
+const display = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: "variable", display: "swap" });
+const sans = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  title: "Aadhaar Goel — Software Engineer | IIT Guwahati",
+  title: "Aadhaar Goel — Software Engineer",
   description:
-    "Backend and AI engineer, B.Tech Data Science & AI at IIT Guwahati (2027), Codeforces Specialist. Node.js, Spring Boot, Kafka, Docker, Kubernetes, AWS, LLM agents, RAG. Open to software engineering internships.",
-  keywords: [
-    "Software Engineer Intern",
-    "Backend Engineer Intern",
-    "AI Engineer Intern",
-    "Node.js",
-    "Spring Boot",
-    "Kafka",
-    "AWS",
-    "Docker",
-    "Kubernetes",
-    "LLM Agents",
-    "RAG",
-    "Playwright",
-    "IIT Guwahati",
-    "Aadhaar Goel",
-  ],
+    "Portfolio of Aadhaar Goel, backend and AI engineer: production backend services, an AI test-automation platform, and event-driven systems. B.Tech Data Science & AI, IIT Guwahati.",
   openGraph: {
-    title: "Aadhaar Goel — Software Engineer | IIT Guwahati",
-    description:
-      "Backend and AI engineer at IIT Guwahati. Event-driven backends, LLM agents, AWS. Open to software engineering internships.",
+    title: "Aadhaar Goel — Software Engineer",
+    description: "Backend and AI engineer. Selected experience, projects and coding profiles.",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: "#f5f4ef", colorScheme: "light" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${plexSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );
